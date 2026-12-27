@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudrashti Jain</title>
+<meta name="claude:search" content="Interactive 3D developer portfolio for Sudrashti Jain. A pink retro computer sits on a desk in a pixel-dithered pink and white sky; click to move closer and zoom into the monitor, where a small working desktop holds projects, a terminal, credits and a song player.">
+<meta name="description" content="The portfolio of Sudrashti Jain, on a pink computer in a pink and white sky.">
+<meta name="theme-color" content="#ff8fbc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@100..900&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stage="far">
+<canvas id="sky" aria-hidden="true"></canvas>
+<h1 id="name"><span>Sudrashti</span> <span>Jain</span></h1>
+<div id="css3d"></div>
+<div id="webgl" aria-hidden="true"></div>
+
+<div id="begin"><button type="button">Click anywhere to begin</button></div>
+<div id="labels">
+  <p>Sudrashti Jain</p>
+  <p>Welcome to my desk</p>
+  <button type="button">Zoom in</button>
+</div>
+
+<div id="full">
+  <!-- The desktop. scene.js places it on the monitor, or fills the window with it on small screens. -->
+  <div id="os">
+    <div class="bar">
+      <b>Sudrashti Jain</b>
+      <button type="button" id="exit">Exit</button>
+      <time id="clock"></time>
+    </div>
+    <div class="icons" id="icons"></div>
+    <div id="windows">
+      <section class="win" id="w-portfolio" data-title="My portfolio">
+        <div class="page" id="page">
+          <header>
+            <strong>Sudrashti’s portfolio</strong>
+            <nav aria-label="Sections">
+              <button type="button" data-go="home">Home</button>
+              <button type="button" data-go="projects">Projects</button>
+              <button type="button" data-go="song">Song</button>
+            </nav>
+            <a class="btn" href="https://github.com/sudrashtijain2008-bit" target="_blank" rel="noopener">GitHub</a>
+          </header>
+          <div class="home" id="home">
+            <div>
+              <h2>Hi, I’m Sudrashti</h2>
+              <p>Welcome to my desktop. Look around, open a few windows, and play the song at the bottom.</p>
+              <div class="acts">
+                <a class="btn" href="https://github.com/sudrashtijain2008-bit" target="_blank" rel="noopener">Visit my GitHub</a>
+                <button class="btn quiet" type="button" data-go="projects">See my projects</button>
+              </div>
+            </div>
+            <div class="tiles" aria-hidden="true">
+              <canvas data-art="sky" width="78" height="104"></canvas>
+              <canvas data-art="flower" width="78" height="50"></canvas>
+              <canvas data-art="record" width="78" height="50"></canvas>
+              <canvas data-art="sunset" width="160" height="50"></canvas>
+            </div>
+          </div>
+          <div class="work" id="projects">
+            <h2>Projects</h2>
+            <p id="note">I keep my code on GitHub. New projects show up here as I publish them.</p>
+            <ul id="repos"></ul>
+            <a class="btn" href="https://github.com/sudrashtijain2008-bit" target="_blank" rel="noopener">github.com/sudrashtijain2008-bit</a>
+          </div>
+          <div class="song" id="song">
+            <div><h2>Pink<br>+ White</h2><p>Frank Ocean, from Blonde (2016)</p></div>
+            <div id="player"><a href="https://open.spotify.com/track/3xKsf9qdS1CyvXSMEid6g8" target="_blank" rel="noopener">Listen on Spotify</a></div>
+          </div>
+        </div>
+      </section>
+      <section class="win" id="w-code" data-title="hello.js" hidden>
+        <pre><code><i>const</i> sudrashti = {
+  name: <em>'Sudrashti Jain'</em>,
+  github: <em>'sudrashtijain2008-bit'</em>,
+  song: <em>'Pink + White'</em>,
+};
+
+<i>function</i> hello(visitor) {
+  <i>return</i> <em>`Hi ${visitor}, thanks for stopping by.`</em>;
+}</code></pre>
+      </section>
+      <section class="win" id="w-terminal" data-title="Terminal" hidden>
+        <div class="term"><div id="log" aria-live="polite">Type help to see what you can do.</div>
+          <form id="cmd"><label for="line">$</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></form></div>
+      </section>
+      <section class="win" id="w-credits" data-title="Credits" hidden>
+        <div class="credits">
+          <p>The desk-and-monitor idea and layout are inspired by <a href="https://jevanb.netlify.app/" target="_blank" rel="noopener">Jevan Bhatti’s portfolio</a>.</p>
+          <p>3D scene drawn in code with three.js.</p>
+          <p>Lettering in Handjet, text in Schibsted Grotesk.</p>
+          <p>“Pink + White” by Frank Ocean, played through Spotify.</p>
+        </div>
+      </section>
+    </div>
+    <div class="dock" id="dock"></div>
+  </div>
+</div>
+<script src="js/three.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/scene.js"></script>
+</body>
+</html>
